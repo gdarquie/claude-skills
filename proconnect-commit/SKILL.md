@@ -1,6 +1,6 @@
 ---
 name: proconnect-commit
-description: Commit msg + PR body convention for ProConnect federation repo. Use when creating/amending a commit or opening/editing a PR there.
+description: Commit msg + PR convention for ProConnect repos (proconnect-gouv/*, k8s-proconnect). Use when creating/amending a commit or opening/editing a PR there.
 ---
 
 # ProConnect commits
@@ -32,8 +32,27 @@ EN, shortest possible:
 
 ## PR
 
-- Title/body: same convention as commit.
+- Title/body: same convention as commit → **EN always**, even if user/conversation in FR.
+- Open as draft.
 - No `🤖 Generated with Claude Code` footer (overrides default attribution).
+- Body ends w/ `**Human review status**` (PR only, not commits). Default: 1st example; 2nd only on author's word.
+
+```
+**Human review status**
+
+This PR was initiated with Claude Code and has not been reviewed by its
+author yet.
+```
+
+```
+**Human review status**
+
+This PR was initiated with Claude Code and reviewed by its author.
+
+- Reviewed: maintenance app, discovery document template, `main.ts` wiring.
+- Not reviewed: tests (`maintenance.spec.ts`).
+- Tested locally: maintenance page and discovery document behave as expected.
+```
 
 ## Example
 

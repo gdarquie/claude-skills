@@ -1,6 +1,6 @@
 ---
 name: proconnect-commit
-description: Commit msg + PR body convention for ProConnect federation repo. Use when creating/amending a commit or opening/editing a PR there.
+description: Commit msg + PR convention for ProConnect repos (proconnect-gouv/*, k8s-proconnect). Use when creating/amending a commit or opening/editing a PR there.
 ---
 
 # ProConnect commits
@@ -32,7 +32,8 @@ EN, shortest possible:
 
 ## PR
 
-- Title/body: same convention as commit.
+- Title/body: same convention as commit → **EN always**, even if user/conversation in FR.
+- Open as draft (`gh pr create --draft`).
 - No `🤖 Generated with Claude Code` footer (overrides default attribution).
 
 ## Example

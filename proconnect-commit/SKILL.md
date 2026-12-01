@@ -36,13 +36,24 @@ EN, shortest possible:
 - Open as draft (`gh pr create --draft`).
 - No `🤖 Generated with Claude Code` footer (overrides default attribution).
 - Body ends w/ `**Human review status**` section: state of the review by the human author (PR body only, not commits).
-  - Default: `Not reviewed by the author yet.`
-  - Change only on author's word.
+  - Default (nothing reviewed): 1st example. Change only on author's word.
+  - Once author reviewed part: 2nd example, bullets `Reviewed` / `Not reviewed` / `Tested locally` (omit empty ones).
 
 ```
 **Human review status**
 
-Not reviewed by the author yet.
+This PR was initiated with Claude Code and has not been reviewed by its
+author yet.
+```
+
+```
+**Human review status**
+
+This PR was initiated with Claude Code and reviewed by its author.
+
+- Reviewed: maintenance app, discovery document template, `main.ts` wiring.
+- Not reviewed: tests (`maintenance.spec.ts`).
+- Tested locally: maintenance page and discovery document behave as expected.
 ```
 
 ## Example

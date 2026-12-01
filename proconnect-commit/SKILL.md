@@ -33,11 +33,9 @@ EN, shortest possible:
 ## PR
 
 - Title/body: same convention as commit → **EN always**, even if user/conversation in FR.
-- Open as draft (`gh pr create --draft`).
+- Open as draft.
 - No `🤖 Generated with Claude Code` footer (overrides default attribution).
-- Body ends w/ `**Human review status**` section: state of the review by the human author (PR body only, not commits).
-  - Default (nothing reviewed): 1st example. Change only on author's word.
-  - Once author reviewed part: 2nd example, bullets `Reviewed` / `Not reviewed` / `Tested locally` (omit empty ones).
+- Body ends w/ `**Human review status**` (PR only, not commits). Default: 1st example; 2nd only on author's word.
 
 ```
 **Human review status**

@@ -18,3 +18,4 @@ Goal: min tokens, zero ambiguity for Claude. Concision > grammar/spelling.
 - Create in `~/dev/gdarquie/claude-skills/<name>/SKILL.md`, never in project repo.
 - Link: `ln -s ~/dev/gdarquie/claude-skills/<name> ~/.claude/skills/<name>`
 - Add to skill list in `~/.claude/CLAUDE.md`.
+- Repo `main` on GitHub = source of truth: edit skills only in repo, never in claude.ai. After change: commit + push branch; live elsewhere once merged + synced (`sync-skills`).

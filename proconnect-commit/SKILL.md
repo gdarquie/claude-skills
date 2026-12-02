@@ -1,6 +1,6 @@
 ---
 name: proconnect-commit
-description: Commit msg + PR convention for ProConnect repos (proconnect-gouv/*, k8s-proconnect). Use when creating/amending a commit or opening/editing a PR there.
+description: Commit msg + PR convention for ProConnect repos (proconnect-gouv/* and any other ProConnect repo, incl. deploy). Use when creating/amending a commit or opening/editing a PR there.
 ---
 
 # ProConnect commits

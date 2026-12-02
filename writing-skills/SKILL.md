@@ -15,8 +15,9 @@ Goal: min tokens, zero ambiguity for Claude. Concision > grammar/spelling.
 
 ## Location
 
-- Create in `~/dev/gdarquie/claude-skills/<name>/SKILL.md`, never in project repo.
-- Link: `ln -s ~/dev/gdarquie/claude-skills/<name> ~/.claude/skills/<name>`
-- Add to skill list in `~/.claude/CLAUDE.md`.
+- `<clone>` = parent of `readlink -f ~/.claude/skills/writing-skills` if it is a clone of `gdarquie/claude-skills`, else `~/dev/gdarquie/claude-skills`.
+- Create in `<clone>/<name>/SKILL.md`, never in project repo.
+- Link: `ln -s <clone>/<name> ~/.claude/skills/<name>`
+- No skill list in `~/.claude/CLAUDE.md` (not synced; descriptions suffice).
 - Repo `main` on GitHub = source of truth: edit skills only in repo, never in claude.ai. After change: commit + push branch; live elsewhere once merged + synced (`sync-skills`).
 - Repo is public: no private repo names, internal infra, secrets in skills, commits, PRs, branch names. Project-specific private rules → `.claude/skills/` of that private repo.

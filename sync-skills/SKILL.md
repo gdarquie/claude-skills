@@ -41,7 +41,7 @@ Synced from gdarquie/claude-skills:
 
 - New: `sync-skills`
 - Updated: `proconnect-commit` (PR section)
-- Unchanged: `proconnect-k8s`, `writing-skills`
+- Unchanged: `sops-secrets`, `writing-skills`
 - Not in repo (left as is): `onboard`
 
 Review the card above and save.

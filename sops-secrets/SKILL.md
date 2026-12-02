@@ -1,11 +1,11 @@
 ---
-name: proconnect-k8s
-description: Rules for ProConnect k8s deploy repo (proconnect-k8s), esp. sops secrets. Use before reading/editing/running anything there.
+name: sops-secrets
+description: Never decrypt/leak sops secrets. Use before reading/editing/running anything in a repo w/ sops-encrypted files (`.sops.yaml`, `*.enc.*`, `ENC[`), e.g. k8s deploy repos.
 ---
 
-# ProConnect k8s
+# Sops secrets
 
-## Sops (strict)
+## Rules (strict)
 
 - Never decrypt sops files (`sops -d`, `sops edit`, `helm secrets`, `kustomize` w/ ksops, any tool/plugin rendering them).
   - Incl. `helmfile -e <env> lint|template|diff` (decrypts env secrets) → non-local env: `helm lint`/`helm template` on chart w/ `--set` instead.
@@ -17,4 +17,3 @@ description: Rules for ProConnect k8s deploy repo (proconnect-k8s), esp. sops se
 ## Other
 
 - Prefer kind + local env to test changes.
-- Commits/PRs: follow `proconnect-commit`.

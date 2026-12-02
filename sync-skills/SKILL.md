@@ -9,13 +9,16 @@ One-way: repo → Claude skills. Never edit repo from here unless asked.
 
 ## Local Claude Code (`~/.claude/skills` usable)
 
-1. Clone = parent of `readlink -f ~/.claude/skills/sync-skills` if it is a clone of this repo, else `~/dev/gdarquie/claude-skills`. Missing → `git clone https://github.com/gdarquie/claude-skills.git` there.
+Prereq: git + GitHub SSH key on machine (push only). Missing → sync anyway, tell user to set it up.
+
+1. Clone = parent of `readlink -f ~/.claude/skills/sync-skills` if it is a clone of this repo, else `~/dev/gdarquie/claude-skills`. Missing → `git clone https://github.com/gdarquie/claude-skills.git` there, then `git remote set-url --push origin git@github.com:gdarquie/claude-skills.git` (read w/o auth, push via SSH).
 2. `git fetch origin main`. Then:
    - On `main`, clean → `git merge --ff-only origin/main`.
    - Other branch, dirty or diverged → don't switch/stash/reset; tell user, ask.
 3. Per `*/SKILL.md` w/o entry in `~/.claude/skills` → `ln -s <clone>/<name> ~/.claude/skills/<name>`. Existing real dir or foreign link → leave, flag.
-4. Dangling links into clone → list, remove on user's OK.
-5. Report. Skill text changed but session stale → `/reload-skills`.
+4. Same skill also from account (`<name>:<name>`) → use local one, flag duplicate and whether it differs.
+5. Dangling links into clone → list, remove on user's OK.
+6. Report. Skill text changed but session stale → `/reload-skills`.
 
 ## claude.ai / cloud (`propose_skills` available)
 

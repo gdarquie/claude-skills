@@ -1,11 +1,13 @@
 ---
 name: sync-skills
-description: Sync Claude skills from GitHub repo gdarquie/claude-skills (one-way, repo = source of truth). Use when user asks to sync/update/import skills from that repo.
+description: Sync Claude skills from GitHub repo gdarquie/claude-skills (one-way, repo = source of truth). Use on claude.ai/cloud (tool `propose_skills` available) when user asks to sync/update/import skills from that repo.
 ---
 
 # Sync skills
 
 One-way: repo → Claude skills. Never edit repo from here unless asked.
+
+Local Claude Code → not this skill: hook syncs at startup (`~/.claude/hooks/claude-skills-sync.sh`, run it to force).
 
 ## Steps
 

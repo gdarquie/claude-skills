@@ -16,5 +16,5 @@ Goal: min tokens, zero ambiguity for Claude. Concision > grammar/spelling.
 ## Location
 
 - Create in `~/dev/gdarquie/claude-skills/<name>/SKILL.md`, never in project repo.
-- Link: `ln -s ~/dev/gdarquie/claude-skills/<name> ~/.claude/skills/<name>`
-- Add to skill list in `~/.claude/CLAUDE.md`.
+- No manual symlink, no skill list in `~/.claude/CLAUDE.md`: `SessionStart` hook syncs `main` → `~/.claude/skills` (see repo `README.md`).
+- Live only once merged to `main`.

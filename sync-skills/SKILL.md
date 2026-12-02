@@ -9,7 +9,7 @@ One-way: repo → Claude skills. Never edit repo from here unless asked.
 
 ## Local Claude Code (`~/.claude/skills` usable)
 
-1. Clone = `~/dev/gdarquie/claude-skills`. Missing → `git clone https://github.com/gdarquie/claude-skills.git` there.
+1. Clone = parent of `readlink -f ~/.claude/skills/sync-skills` if it is a clone of this repo, else `~/dev/gdarquie/claude-skills`. Missing → `git clone https://github.com/gdarquie/claude-skills.git` there.
 2. `git fetch origin main`. Then:
    - On `main`, clean → `git merge --ff-only origin/main`.
    - Other branch, dirty or diverged → don't switch/stash/reset; tell user, ask.

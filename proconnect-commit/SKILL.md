@@ -35,6 +35,14 @@ EN, shortest possible:
 - Title/body: same convention as commit → **EN always**, even if user/conversation in FR.
 - Open as draft.
 - No `🤖 Generated with Claude Code` footer (overrides default attribution).
+- Body has `**Ticket**` (PR only, not commits), right before `**Human review status**`: card `shortUrl` found via `proconnect-trello`. No ticket → warn user, omit section; never invent link. Several PRs may share a ticket.
+
+```
+**Ticket**
+
+https://trello.com/c/DZuol5DG
+```
+
 - Body ends w/ `**Human review status**` (PR only, not commits). Default: 1st example; 2nd only on author's word.
 
 ```

@@ -33,7 +33,7 @@ EN, shortest possible:
 ## PR
 
 - Title/body: same convention as commit → **EN always**, even if user/conversation in FR.
-- Exception, ProConnect deploy (k8s) repo: PR body + GitHub comments/replies in **FR** (section headings too, e.g. `**Problème**` / `**Proposition**` / `**Ticket**` / `**Parcours de la PR**`). Commit msg + PR title stay EN.
+- Exception, ProConnect deploy (k8s) repo: PR title + body + GitHub comments/replies in **FR** (section headings too, e.g. `**Problème**` / `**Proposition**` / `**Ticket**` / `**Parcours de la PR**`). Commit msg stays EN.
 - Open as draft.
 - No `🤖 Generated with Claude Code` footer (overrides default attribution).
 - Body has `**Ticket**` (PR only, not commits), right before `**Authorship**`: card `shortUrl` found via `proconnect-trello`. No ticket → warn user, omit section; never invent link. Several PRs may share a ticket.

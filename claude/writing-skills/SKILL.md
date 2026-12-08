@@ -15,8 +15,8 @@ Goal: min tokens, zero ambiguity for Claude. Concision > grammar/spelling.
 
 ## Location
 
-- `<clone>` = parent of `readlink -f ~/.claude/skills/writing-skills` if it is a clone of `gdarquie/claude-skills`, else `~/dev/gdarquie/claude-skills`.
-- Create in `<clone>/<project>/<name>/SKILL.md` if tied to a project (existing: `nost/`, `proconnect/`), else `<clone>/<name>/SKILL.md`. Never in project repo.
+- `<clone>` = `git -C "$(dirname "$(readlink -f ~/.claude/skills/writing-skills)")" rev-parse --show-toplevel` if it is a clone of `gdarquie/claude-skills`, else `~/dev/gdarquie/claude-skills`.
+- Create in `<clone>/<project>/<name>/SKILL.md` if tied to a project (existing: `claude/`, `nost/`, `proconnect/`), else `<clone>/<name>/SKILL.md`. Never in project repo.
 - Name unique across whole repo (flat namespace in `~/.claude/skills`).
 - Link: `ln -s <clone>/[<project>/]<name> ~/.claude/skills/<name>`
 - No skill list in `~/.claude/CLAUDE.md` (not synced; descriptions suffice).

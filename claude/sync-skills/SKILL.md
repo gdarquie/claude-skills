@@ -11,7 +11,7 @@ One-way: repo → Claude skills. Never edit repo from here unless asked.
 
 Prereq: git + GitHub SSH key on machine. Missing → stop, tell user to set it up.
 
-1. Clone = parent of `readlink -f ~/.claude/skills/sync-skills` if it is a clone of this repo, else `~/dev/gdarquie/claude-skills`. Missing → `git clone git@github.com:gdarquie/claude-skills.git` there.
+1. Clone = `git -C "$(dirname "$(readlink -f ~/.claude/skills/sync-skills)")" rev-parse --show-toplevel` if it is a clone of this repo, else `~/dev/gdarquie/claude-skills`. Missing → `git clone git@github.com:gdarquie/claude-skills.git` there.
 2. `git fetch origin main`. Then:
    - On `main`, clean → `git merge --ff-only origin/main`.
    - Other branch, dirty or diverged → don't switch/stash/reset; tell user, ask.
@@ -33,7 +33,7 @@ Prereq: git + GitHub SSH key on machine. Missing → stop, tell user to set it u
 
 ## Layout
 
-- Skill = `<clone>/<name>/SKILL.md` (generic) or `<clone>/<project>/<name>/SKILL.md` (e.g. `nost/`, `proconnect/`).
+- Skill = `<clone>/<name>/SKILL.md` (generic) or `<clone>/<project>/<name>/SKILL.md` (e.g. `claude/`, `nost/`, `proconnect/`).
 - List: `find <clone> -mindepth 2 -maxdepth 3 -name SKILL.md -not -path '*/.git/*'`. Skill name = SKILL.md's dir name; project dir ignored.
 - `~/.claude/skills` stays flat: `<name>` only.
 

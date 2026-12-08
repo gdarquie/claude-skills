@@ -1,9 +1,9 @@
 ---
-name: daily-report
+name: nost
 description: Write user's daily work recap (done today + plan for next workday), FR, short, Trello diff. Use when user asks for bilan/récap/standup/point du jour/ce que j'ai fait.
 ---
 
-# Daily report
+# Nost daily report
 
 Output: FR, Markdown bullets, ready to paste in chat. Concise, factual, 1 line per item.
 

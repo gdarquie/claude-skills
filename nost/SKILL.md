@@ -1,25 +1,33 @@
 ---
 name: nost
-description: Write user's daily work recap (done today + plan for next workday), FR, short, Trello diff. Use when user asks for bilan/récap/standup/point du jour/ce que j'ai fait.
+description: Write user's daily recap (done today + plan for next workday) as `## Bilan` at end of today's nost note, FR, short, Trello diff. Use when user asks for bilan/récap/standup/point du jour/ce que j'ai fait.
 ---
 
 # Nost daily report
 
-Output: FR, Markdown bullets, ready to paste in chat. Concise, factual, 1 line per item.
+Output: `## Bilan` section appended at end of today's nost note. FR, Markdown bullets, concise, factual, 1 line per item.
+
+## Note
+
+- nost = md notes, `<not_path>/YYYY/MM/<week of month>/DD/DD.work.md` (week 1 = days up to 1st Sunday). E.g. 8 Dec 2026 → `2026/12/2/08/08.work.md`.
+- `not_path`: path given by user, else `not_path=` in nost `config.toml` (nost repo `nost-not/nost`, locate per `local-repos`), else ask.
+- Missing note → ask, never create.
 
 ## Gather (done today)
 
-- User's notes/message = primary source. Ask only if nothing given and nothing found.
+- Today's note = primary source (its `##` sections = tasks of the day), + user's message.
+- Previous workday's note `## Bilan` → plan items not done today carry over.
 - Complete w/ today's activity, author = user (`git config user.name`):
-  - `git log --all --since=midnight --author=<name>` in repos under `~/dev/*/*` touched today.
-  - `gh search prs --author=@me --updated=>=<today>` (opened/merged/reviewed).
+  - `git log --all --since=midnight --author=<name>` in repos under `~/dev` touched today.
+  - `gh search prs --author=@me --updated=>=<today>` (opened/merged/reviewed); `gh pr view` for real state.
+- Done = proven (note, commit, merged PR). PR merged ≠ deployed. Others' work → name them, never credit user.
 - Don't invent. Unsure item → keep out or ask.
 
 ## Trello diff
 
 - Fetch board + user's cards per `proconnect-trello` (read-only).
 - Each item (done + plan) linked to a card (match rules of `proconnect-trello`) → append ` ([Trello](shortUrl))`. Doubtful match → no link.
-- User's cards in `To Do`/`Doing`/`Code Review` not in notes or plan → list as "À reprendre ?" (name + shortUrl). Max ~5, most relevant.
+- User's cards in `To Do`/`Doing`/`Code Review` not in note or plan → list as "À reprendre ?" (name + shortUrl). Max ~5, most relevant.
 - Never move/comment cards. API fails → say check not done.
 
 ## Write
@@ -28,6 +36,15 @@ Output: FR, Markdown bullets, ready to paste in chat. Concise, factual, 1 line p
 - Follow-ups/open questions → keep as items w/ `?`.
 - Next day = next workday (vendredi → lundi). Include fixed-time events first (`14h: …`).
 - Same keywords as user (product/project names as written).
+- No secrets/tokens.
+
+## Edit note
+
+- Re-read note right before writing (user edits it live).
+- `## Bilan` already there → replace that section in place, no duplicate. `## Bilan de la veille` / `## Bilan de <jour>` ≠ it, never touch.
+- Else append at very end of file, after 1 blank line.
+- Edit nothing else. Never commit notes.
+- After: show written section, list doubtful items.
 
 ## Format
 
@@ -50,5 +67,3 @@ Mercredi:
 
 - [Mettre à jour la doc d'install](https://trello.com/c/xxxx)
 ```
-
-Then ask user to validate/adjust before they paste it; never send it anywhere.

@@ -1,6 +1,6 @@
 ---
 name: nost
-description: Write user's daily work recap (done today + plan for next workday) as `## Bilan` at end of today's nost note, short, Trello diff. Use when user asks for bilan/récap/standup/point du jour/ce que j'ai fait.
+description: Write user's daily work recap (done today + plan for next workday) as `## Bilan` at end of today's nost note, short, Trello diff; also weekly check of forgotten items. Use when user asks for bilan/récap/standup/point du jour/ce que j'ai fait, or for weekly check/oublis/rappel de la semaine.
 ---
 
 # Nost daily report
@@ -43,6 +43,19 @@ Language: as user asks, else language of today's note (FR by default).
 - Else append at very end of file, after 1 blank line.
 - Edit nothing else. Never commit notes.
 - After: show written section, list doubtful items.
+
+## Weekly check
+
+Asked for weekly check/oublis → no Bilan, read-only reminder list instead.
+
+- Sources: notes of last 7 days (`*.work.md` + `*.default.md`), + Trello per `proconnect-trello`.
+- Forgotten =
+  - item from a next-day plan in a `## Bilan` never written as done in a later note;
+  - open question (`?`, `à voir`, `à vérifier`) w/o follow-up in a later note;
+  - user's Trello card in `To Do`/`Doing`/`Code Review` not mentioned in week's notes.
+- Fuzzy match on same keywords; unsure → list w/ `(à vérifier)`. Max ~10, most important first.
+- Output (note's language): bullets `- <item> (<day it came from>)` + Trello link if any. Nothing forgotten → say so in 1 line.
+- Edit nothing: no note, no card.
 
 ## Format
 

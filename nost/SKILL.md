@@ -1,11 +1,13 @@
 ---
 name: nost
-description: Write user's daily recap (done today + plan for next workday) as `## Bilan` at end of today's nost note, FR, short, Trello diff. Use when user asks for bilan/récap/standup/point du jour/ce que j'ai fait.
+description: Write user's daily work recap (done today + plan for next workday) as `## Bilan` at end of today's nost note, short, Trello diff. Use when user asks for bilan/récap/standup/point du jour/ce que j'ai fait.
 ---
 
 # Nost daily report
 
-Output: `## Bilan` section appended at end of today's nost note. FR, Markdown bullets, concise, factual, 1 line per item.
+Output: `## Bilan` section appended at end of today's nost note. Markdown bullets, concise, factual, 1 line per item.
+
+Language: as user asks, else language of today's note (FR by default).
 
 ## Note
 
@@ -15,12 +17,8 @@ Output: `## Bilan` section appended at end of today's nost note. FR, Markdown bu
 
 ## Gather (done today)
 
-- Today's note = primary source (its `##` sections = tasks of the day), + user's message.
-- Previous workday's note `## Bilan` → plan items not done today carry over.
-- Complete w/ today's activity, author = user (`git config user.name`):
-  - `git log --all --since=midnight --author=<name>` in repos under `~/dev` touched today.
-  - `gh search prs --author=@me --updated=>=<today>` (opened/merged/reviewed); `gh pr view` for real state.
-- Done = proven (note, commit, merged PR). PR merged ≠ deployed. Others' work → name them, never credit user.
+- Today's note = only source (its `##` sections = tasks of the day), + user's message. No git log, no PR search.
+- Done = written as done in note. Others' work → name them, never credit user.
 - Don't invent. Unsure item → keep out or ask.
 
 ## Trello diff

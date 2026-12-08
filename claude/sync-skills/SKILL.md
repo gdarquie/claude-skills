@@ -33,7 +33,7 @@ Prereq: git + GitHub SSH key on machine. Missing → stop, tell user to set it u
 
 ## Layout
 
-- Skill = `<clone>/<name>/SKILL.md` (generic) or `<clone>/<project>/<name>/SKILL.md` (e.g. `claude/`, `nost/`, `proconnect/`).
+- Skill = `<clone>/<name>/SKILL.md` (generic) or `<clone>/<project>/<name>/SKILL.md` (e.g. `claude/`, `proconnect/`). Project w/ 1 skill → `<clone>/<project>/SKILL.md` (e.g. `nost`).
 - List: `find <clone> -mindepth 2 -maxdepth 3 -name SKILL.md -not -path '*/.git/*'`. Skill name = SKILL.md's dir name; project dir ignored.
 - `~/.claude/skills` stays flat: `<name>` only.
 

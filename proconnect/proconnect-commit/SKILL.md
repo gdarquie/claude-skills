@@ -27,14 +27,13 @@ EN, shortest possible:
 ```
 
 - No details diff already shows (option names, flags).
-- Wrap ~72 chars. Code/pkgs/apps in backticks.
+- No hard wraps: 1 line per paragraph/bullet (commits + PRs). Code/pkgs/apps in backticks.
 - No `Co-Authored-By: Claude` trailer (overrides default attribution).
 
 ## PR
 
 - Title/body: same convention as commit → **EN always**, even if user/conversation in FR.
 - Exception, ProConnect deploy (k8s) repo: PR title + body + GitHub comments/replies in **FR** (section headings too, e.g. `**Problème**` / `**Proposition**` / `**Ticket**` / `**Parcours de la PR**`). Commit msg stays EN.
-  - PR body there: no hard wraps, 1 line per paragraph/bullet.
 - Open as draft.
 - No `🤖 Generated with Claude Code` footer (overrides default attribution).
 - Body has `**Ticket**` (PR only, not commits), right before `**Authorship**`: card `shortUrl` found via `proconnect-trello`. No ticket → warn user, omit section; never invent link. Several PRs may share a ticket.
@@ -67,8 +66,7 @@ Initiated and written with Claude Code. Not reviewed by its author yet.
 ```
 **Authorship**
 
-Initiated and written with Claude Code, then partially reviewed by its
-author:
+Initiated and written with Claude Code, then partially reviewed by its author:
 
 - Reviewed: maintenance app, discovery document template, `main.ts` wiring.
 - Not reviewed: tests (`maintenance.spec.ts`).
@@ -82,9 +80,7 @@ author:
 
 **Problem**
 
-Statisticat was not aligned with `hybridge`: it needed a `tsc` build step
-for production, `tsx` to run in dev, and Babel only to let Jest read
-TypeScript. Node 26 strips types natively, so all of this was useless.
+Statisticat was not aligned with `hybridge`: it needed a `tsc` build step for production, `tsx` to run in dev, and Babel only to let Jest read TypeScript. Node 26 strips types natively, so all of this was useless.
 
 **Proposal**
 

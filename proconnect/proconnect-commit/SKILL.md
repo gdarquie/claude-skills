@@ -1,6 +1,6 @@
 ---
 name: proconnect-commit
-description: Commit msg + PR convention for ProConnect repos (proconnect-gouv/* and any other ProConnect repo, incl. deploy). Use when creating/amending a commit or opening/editing a PR there.
+description: Commit msg, signing + PR convention for ProConnect repos (proconnect-gouv/* and any other ProConnect repo, incl. deploy). Use when creating/amending/rewriting/pushing commits or opening/editing a PR there.
 ---
 
 # ProConnect commits
@@ -29,6 +29,17 @@ EN, shortest possible:
 - No details diff already shows (option names, flags).
 - No hard wraps: 1 line per paragraph/bullet (commits + PRs). Code/pkgs/apps in backticks.
 - No `Co-Authored-By: Claude` trailer (overrides default attribution).
+
+## Signing
+
+Every commit GPG-signed, incl. deploy (k8s) repo. User's key unlocked via GUI pinentry → may fail when Claude commits.
+
+- Create commits only w/ `git commit` / `rebase` / `--amend` (they sign). Never `git commit-tree`, Git Data API or `-c commit.gpgsign=false`: unsigned. GitHub-signed commit (GraphQL `createCommitOnBranch`) only w/ user OK.
+- Signing fails (`gpg: signing failed`) → stop, ask user to unlock key or run cmd in their terminal. No workaround.
+- 1 call per step (commit, check, push). Never `| tail` / `| head` on a cmd whose failure must stop the chain.
+- Before every push: `git log --format='%h %G? %s' origin/<base>..<sha>` → non-empty (empty = GitHub closes PR) and every line `G`. Else no push.
+- Push explicit sha/branch, never unchecked `HEAD:`.
+- After push: `gh api repos/<owner>/<repo>/pulls/<n>/commits --jq '.[]|.sha[0:8]+" "+(.commit.verification.verified|tostring)'` → all `true`. Else tell user.
 
 ## PR
 

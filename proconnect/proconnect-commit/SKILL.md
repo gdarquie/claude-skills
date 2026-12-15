@@ -48,6 +48,17 @@ https://trello.com/c/DZuol5DG
   - Chronological steps: who/what (author, Copilot, Claude Code, other agent, bot) did what (initiated, wrote, reviewed, amended, tested).
   - Always state human review: none / partial (what, what not) / full. 100% agent PR → say no human involved.
   - Only claim human review/test on author's word. Default (Claude-made, nothing said): 1st example.
+  - ≥2 people contributed content (review alone doesn't count) → timeline table (last example), else sentence/list.
+
+Timeline table:
+
+- 1 column per contribution step, not per commit: consecutive commits by same person = 1 step (time range `02/12 → 05/12`, commit count).
+- No platform events (ready for review, auto-merge, merge, force-push w/o content change): Activity shows them; body is written before merge.
+- Rows: Paris time `DD/MM HH:MM` (gh gives UTC) · symbol · `` `login` `` (backticks, no `@`: no notification) + ≤3 short lines via `<br>`.
+- Symbols: ◆ opening · ● commit · ✗ changes requested · ✓ approval · ○ rebase / squash. Legend in `<sub>` below.
+- 1 line under table: human review level, esp. if approval predates last push.
+- Data from `gh` (timeline, reviews); commits lost by squash: `beforeCommit` of GraphQL `HeadRefForcePushedEvent`.
+- \> ~6 steps → vertical table, 1 row per step.
 
 ```
 **Authorship**
@@ -71,6 +82,19 @@ Initiated and written with Claude Code, then partially reviewed by its author:
 - Reviewed: maintenance app, discovery document template, `main.ts` wiring.
 - Not reviewed: tests (`maintenance.spec.ts`).
 - Tested locally: maintenance page and discovery document behave as expected.
+```
+
+```
+**Authorship**
+
+| 14/12 17:15 | 14/12 17:25 | 15/12 10:21 | 15/12 10:51 | 15/12 10:51 |
+|:-:|:-:|:-:|:-:|:-:|
+| ◆ | ● | ✓ | ● | ○ |
+| `alice`<br>opens the PR,<br>adds a key | `bob`<br>re-encrypts<br>the secrets | `carol`<br>approves | `carol`<br>re-encrypts prod<br>(new creds) | Claude Code<br>rebase,<br>squash |
+
+Final commit and PR reviewed by `carol`.
+
+<sub>◆ opening · ● commit · ✗ changes requested · ✓ approval · ○ rebase / squash</sub>
 ```
 
 ## Example

@@ -59,19 +59,22 @@ Asked for weekly check/oublis → no Bilan, read-only reminder list instead.
 
 ## Format
 
-Days + "À reprendre ?" = top bullets, items = sub-bullets (2 spaces), no blank lines inside list.
+- Day = top bullet, lowercase + `-` (`- mercredi:`), items = sub-bullets (2 spaces). Blank line between day blocks.
+- Item = `<Topic> : <what>`, no final period. Topic = project/subject as user names it.
 
 ```markdown
 ## Bilan
 
-- Mardi:
-  - Correctif du timeout de l'admin déployé en prod.
-  - Migration du job d'export vers Node : PR ouverte, en review ([Trello](https://trello.com/c/yyyy)).
-  - Question ouverte : on garde l'ancienne image ou on passe sur latest ?
-- Mercredi:
+- mardi:
+  - Admin : correctif du timeout déployé en prod
+  - Job d'export : migration vers Node, PR ouverte, en review ([Trello](https://trello.com/c/yyyy))
+  - Image Docker : on garde l'ancienne ou on passe sur latest ?
+
+- mercredi:
   - 10h: weekly
-  - finir la PR de migration après review ([Trello](https://trello.com/c/yyyy))
-  - reprendre le renouvellement de certificat
+  - Job d'export : finir la PR de migration après review ([Trello](https://trello.com/c/yyyy))
+  - Certificats : reprendre le renouvellement
+
 - À reprendre ? (Trello)
   - [Mettre à jour la doc d'install](https://trello.com/c/xxxx)
 ```

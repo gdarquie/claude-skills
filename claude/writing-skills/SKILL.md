@@ -22,3 +22,7 @@ Goal: min tokens, zero ambiguity for Claude. Concision > grammar/spelling.
 - No skill list in `~/.claude/CLAUDE.md` (not synced; descriptions suffice).
 - Repo `main` on GitHub = source of truth: edit skills only in repo, never in claude.ai. After change: commit + push branch; live elsewhere once merged + synced (`sync-skills`).
 - Repo is public: no private repo names, internal infra, secrets in skills, commits, PRs, branch names. Project-specific private rules → `.claude/skills/` of that private repo.
+
+## Publishing
+
+- Any skill change, in any repo (this one or a private repo's `.claude/skills/`) → branch + PR. Never commit directly on `main` unless user explicitly OKs it for that change.

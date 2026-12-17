@@ -28,7 +28,7 @@ EN, shortest possible:
 
 - No details diff already shows (option names, flags).
 - No hard wraps: 1 line per paragraph/bullet (commits + PRs). Code/pkgs/apps in backticks.
-- No `Co-Authored-By: Claude` trailer (overrides default attribution).
+- Keep `Co-Authored-By` trailer added by harness (AI traceability: harness + model, auto-added). Never edit/remove it, incl. on amend/rebase/squash.
 
 ## Signing
 
@@ -57,6 +57,7 @@ https://trello.com/c/DZuol5DG
 
 - Body ends w/ `**Authorship**` (FR `**Parcours de la PR**`; PR only, not commits): where PR comes from + how it evolved, agentic view.
   - Chronological steps: who/what (author, Copilot, Claude Code, other agent, bot) did what (initiated, wrote, reviewed, amended, tested).
+  - Name model next to Claude Code when known (current session's model), e.g. `Claude Code (Claude Opus 5.5)`. Unknown (other agent, past step) → no model, never guess.
   - Always state human review: none / partial (what, what not) / full. 100% agent PR → say no human involved.
   - Only claim human review/test on author's word. Default (Claude-made, nothing said): 1st example.
   - ≥2 people contributed content (review alone doesn't count) → timeline table (last example), else sentence/list.
@@ -74,21 +75,21 @@ Timeline table:
 ```
 **Authorship**
 
-Initiated and written with Claude Code. Not reviewed by its author yet.
+Initiated and written with Claude Code (Claude Opus 5.5). Not reviewed by its author yet.
 ```
 
 ```
 **Authorship**
 
 1. Initiated by its author with GitHub Copilot.
-2. Reviewed and amended by Claude Code, which created the commit and the PR.
+2. Reviewed and amended by Claude Code (Claude Opus 5.5), which created the commit and the PR.
 3. Commit and PR reviewed by the author.
 ```
 
 ```
 **Authorship**
 
-Initiated and written with Claude Code, then partially reviewed by its author:
+Initiated and written with Claude Code (Claude Opus 5.5), then partially reviewed by its author:
 
 - Reviewed: maintenance app, discovery document template, `main.ts` wiring.
 - Not reviewed: tests (`maintenance.spec.ts`).

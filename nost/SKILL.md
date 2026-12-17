@@ -31,7 +31,7 @@ Language: as user asks, else language of today's note (FR by default).
 ## Write
 
 - Group by topic, merge small items. Status in words: déployé, en review, à finir, bloqué.
-- Follow-ups/open questions → keep as items w/ `?`.
+- Follow-ups/open questions → keep as items w/ `?`, short indirect form (`le job a disparu, suppression manuelle ou auto ?`), not full inverted question.
 - Next day = next workday (vendredi → lundi). Include fixed-time events first (`14h: …`).
 - Same keywords as user (product/project names as written).
 - No secrets/tokens.
@@ -59,22 +59,24 @@ Asked for weekly check/oublis → no Bilan, read-only reminder list instead.
 
 ## Format
 
-- Day = top bullet, lowercase + `-` (`- mercredi:`), items = sub-bullets (2 spaces). Blank line between day blocks.
-- Item = `<Topic> : <what>`, no final period. Topic = project/subject as user names it.
+- Day = top bullet, lowercase + `-` (`- jeudi:`), items = sub-bullets (2 spaces). No blank lines inside list.
+- Item = `<Topic> : <what>.` Topic = project/subject as user names it. Done items in nominal style (`vérification des données`, `suppression des anciens jobs`), not passive sentences (`les données ont été vérifiées`).
+- Item listing contents (deploy, release…) → end w/ `:` + sub-sub-bullets (4 spaces), nouns w/o article, no final period.
 
 ```markdown
 ## Bilan
 
 - mardi:
-  - Admin : correctif du timeout déployé en prod
-  - Job d'export : migration vers Node, PR ouverte, en review ([Trello](https://trello.com/c/yyyy))
+  - Admin : correctif du timeout déployé en prod.
+  - Job d'export : migration vers Node, PR ouverte, en review ([Trello](https://trello.com/c/yyyy)).
+  - k8s : déploiement de configurations préparé, lancement prévu à 15h. Il contient :
+    - suppression des anciennes clés de signature
+    - nouvelles plages d'IP
   - Image Docker : on garde l'ancienne ou on passe sur latest ?
-
 - mercredi:
   - 10h: weekly
-  - Job d'export : finir la PR de migration après review ([Trello](https://trello.com/c/yyyy))
-  - Certificats : reprendre le renouvellement
-
+  - Job d'export : finir la PR de migration après review ([Trello](https://trello.com/c/yyyy)).
+  - Certificats : reprendre le renouvellement.
 - À reprendre ? (Trello)
   - [Mettre à jour la doc d'install](https://trello.com/c/xxxx)
 ```

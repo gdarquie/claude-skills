@@ -26,3 +26,4 @@ Goal: min tokens, zero ambiguity for Claude. Concision > grammar/spelling.
 ## Publishing
 
 - Any skill change, in any repo (this one or a private repo's `.claude/skills/`) → branch + PR. Never commit directly on `main` unless user explicitly OKs it for that change.
+- This repo, before PR: `tests/lint-skills.sh --local` (frontmatter, names, links in `~/.claude/skills`); script changed → its test (`tests/*.test.sh`). Same checks run in CI.

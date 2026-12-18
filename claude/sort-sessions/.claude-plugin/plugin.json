@@ -1,0 +1,1 @@
+{ "name": "sort-sessions", "version": "0.1.0", "description": "Keep the 5 newest sessions in a numbered récent sidebar section, the rest in project sections" }

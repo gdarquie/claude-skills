@@ -7,6 +7,8 @@ description: Sort Code-tab sidebar sessions: 5 newest in numbered `récent` sect
 
 Desktop app only (`mcp__ccd_sidebar__*` + `mcp__ccd_session_mgmt__*` tools). Missing → say so, stop.
 
+Auto mode: this dir is also a mod (`hooks/register.ts`), loaded from `~/.claude/skills/sort-sessions`: re-sorts at each turn start/end of every session, no model call. Skill = manual run / fix-up only. Mod state (`origins`, `stuck`) in plugin store.
+
 ## Layout
 
 - `récent` section: 5 newest sessions, this one included, title prefixed `1 · ` (newest) … `5 · `.

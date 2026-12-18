@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Create a card on the ProConnect Trello board, as the user (their API key + token).
+# Create or update cards on the ProConnect Trello board, as the user (their API key + token).
 #
 #   trello-card.sh check
 #   trello-card.sh create --title T [--desc D] [--list "To Do"] [--label Fédération | --no-label] [--no-assign] [--dry-run]
+#   trello-card.sh update --card URL|ID [--list L] [--title T] [--desc D] [--add-label L] [--remove-label L] [--not-mine] [--dry-run]
+#     (update refuses cards the user isn't a member of, unless --not-mine)
 #
 # Credentials: env TRELLO_KEY + TRELLO_TOKEN, else file ~/.config/trello/credentials
 # (lines TRELLO_KEY=... and TRELLO_TOKEN=..., chmod 600). Sent in an Authorization
@@ -100,8 +102,67 @@ cmd_create() {
   api POST /cards "${args[@]}" | jq -r '"Created: " + .shortUrl'
 }
 
+cmd_update() {
+  local card="" list="" title="" desc="" desc_set=0 add="" rm="" not_mine=0 dry=0
+  while (($#)); do
+    case $1 in
+      --card) card=$2; shift 2 ;;
+      --list) list=$2; shift 2 ;;
+      --title) title=$2; shift 2 ;;
+      --desc) desc=$2; desc_set=1; shift 2 ;;
+      --add-label) add=$2; shift 2 ;;
+      --remove-label) rm=$2; shift 2 ;;
+      --not-mine) not_mine=1; shift ;;
+      --dry-run) dry=1; shift ;;
+      *) die "unknown arg: $1" ;;
+    esac
+  done
+  card=${card##*/c/}; card=${card%%/*}
+  [[ -n $card ]] || die "--card required"
+  [[ -n $list$title$add$rm ]] || (( desc_set )) || die "nothing to change"
+  load_creds || die "no credentials (env TRELLO_KEY/TRELLO_TOKEN or $CREDS)"
+
+  local c board_id me_id mine lists labels l="" la="" lr=""
+  c=$(api GET "/cards/$card?fields=name,desc,idBoard,idList,idMembers,shortUrl&list=true&labels=true") || die "card $card not found"
+  board_id=$(api GET "/boards/$BOARD?fields=id" | jq -r .id)
+  [[ $(jq -r .idBoard <<<"$c") == "$board_id" ]] || die "card not on ProConnect board"
+  me_id=$(api GET "/members/me?fields=id" | jq -r .id)
+  mine=$(jq -r --arg m "$me_id" '.idMembers | index($m) != null' <<<"$c")
+  [[ $mine == true ]] || (( not_mine )) || die "user isn't a member of this card (use --not-mine after explicit OK)"
+
+  if [[ -n $list ]]; then
+    lists=$(api GET "/boards/$BOARD/lists?filter=open&fields=name")
+    l=$(pick "$list" "$lists" list)
+  fi
+  if [[ -n $add$rm ]]; then
+    labels=$(api GET "/boards/$BOARD/labels?fields=name&limit=1000")
+    [[ -n $add ]] && la=$(pick "$add" "$labels" label)
+    [[ -n $rm ]] && lr=$(pick "$rm" "$labels" label)
+  fi
+
+  echo "Card:   $(jq -r '.shortUrl + "  " + .name' <<<"$c")"
+  echo "Mine:   $mine"
+  [[ -n $l ]] && echo "List:   $(jq -r .list.name <<<"$c") -> $(cut -f2 <<<"$l")"
+  [[ -n $title ]] && echo "Title:  -> $title"
+  (( desc_set )) && echo "Desc:   -> $desc"
+  [[ -n $la ]] && echo "Label:  + $(cut -f2 <<<"$la")"
+  [[ -n $lr ]] && echo "Label:  - $(cut -f2 <<<"$lr")"
+  if (( dry )); then echo "(dry run, nothing changed)"; return; fi
+
+  local id args=()
+  id=$(jq -r .id <<<"$c")
+  [[ -n $l ]] && args+=(--data-urlencode "idList=$(cut -f1 <<<"$l")" --data-urlencode "pos=top")
+  [[ -n $title ]] && args+=(--data-urlencode "name=$title")
+  (( desc_set )) && args+=(--data-urlencode "desc=$desc")
+  (( ${#args[@]} )) && api PUT "/cards/$id" "${args[@]}" >/dev/null
+  [[ -n $la ]] && api POST "/cards/$id/idLabels" --data-urlencode "value=$(cut -f1 <<<"$la")" >/dev/null
+  [[ -n $lr ]] && api DELETE "/cards/$id/idLabels/$(cut -f1 <<<"$lr")" >/dev/null
+  echo "Updated: $(jq -r .shortUrl <<<"$c")"
+}
+
 case ${1:-} in
   check) shift; cmd_check "$@" ;;
   create) shift; cmd_create "$@" ;;
-  *) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  update) shift; cmd_update "$@" ;;
+  *) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

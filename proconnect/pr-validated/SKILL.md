@@ -1,6 +1,6 @@
 ---
 name: pr-validated
-description: User says "valide PR", "PR validée", "pr ok" or equivalent → they fully reviewed the PR: record review, mark draft ready for review. Use on any such msg about a PR.
+description: User says "valide PR", "PR validée", "pr ok" or equivalent → they fully reviewed the PR → record review, mark draft ready for review. Use on any such msg about a PR.
 ---
 
 # PR validated

@@ -1,6 +1,6 @@
 ---
 name: sort-sessions
-description: Sort Code-tab sidebar sessions: 5 newest in numbered `récent` section, rest in project sections. Use when user asks to sort/tidy/ranger the sidebar, conversations or sessions.
+description: Sort Code-tab sidebar sessions → 5 newest in numbered `récent` section, rest in project sections. Use when user asks to sort/tidy/ranger the sidebar, conversations or sessions.
 ---
 
 # Sort sessions

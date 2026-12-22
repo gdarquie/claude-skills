@@ -39,6 +39,10 @@ while IFS= read -r f; do
   # Multi-line YAML (|, >, or an indented continuation) breaks the 1-line rule
   [[ $desc != '|'* && $desc != '>'* ]] || err "$rel: description must be 1 line"
   grep -q '^ ' <<<"$fm" && err "$rel: indented frontmatter line (multi-line value?)"
+  # Plain (unquoted) YAML scalar: ': ' starts a mapping, ' #' a comment → claude.ai rejects the skill
+  if [[ $desc != \"* && $desc != \'* ]] && [[ $desc == *': '* || $desc == *' #'* || $desc == *: ]]; then
+    err "$rel: description has ': ' or ' #' (invalid unquoted YAML), rephrase or quote it"
+  fi
   [[ -n $(sed -n "$((end + 1)),\$p" "$f" | tr -d '[:space:]') ]] || err "$rel: empty body"
 done < <(find "$root" -name SKILL.md -not -path '*/.git/*' | sort)
 

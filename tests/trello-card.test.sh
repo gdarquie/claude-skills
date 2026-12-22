@@ -129,6 +129,26 @@ t "update unknown card refused" '(( status != 0 )) && has "card NOPE not found" 
 run nocreds update --card MINE --title X --dry-run
 t "update needs creds, even dry run" '(( status != 0 )) && has "no credentials"'
 
+# --- checklist
+run creds checklist --card MINE --name PRs --item "a" --item "[x] b" --dry-run
+t "checklist dry run shows items, writes nothing" '(( status == 0 )) && has "Checklist: PRs" && has "  [ ] a" && has "  [x] b" && ! writes'
+
+run creds checklist --card MINE --name PRs --item "PR one" --item "[x] PR two"
+t "checklist posts checklist then items in order" '(( status == 0 )) && called "https://api.trello.com/1/cards/C1/checklists" && called "name=PRs" && has "Updated: https://trello.com/c/MINE"'
+t "checklist items: unchecked / checked w/o prefix" 'grep -A2 -xF "name=PR one" "$CURL_LOG" | grep -qxF "checked=false" && grep -A2 -xF "name=PR two" "$CURL_LOG" | grep -qxF "checked=true"'
+
+run creds checklist --card MINE --name Existing --item a
+t "checklist refuses a name already on the card" '(( status != 0 )) && has "already on this card" && ! writes'
+
+run creds checklist --card MINE --name PRs
+t "checklist w/o --item refused" '(( status != 0 )) && has "at least one --item" && ! writes'
+
+run creds checklist --card OTHER --name PRs --item a
+t "checklist refuses card user isn't member of" '(( status != 0 )) && has "isn'"'"'t a member" && ! writes'
+
+run creds checklist --card OTHER --name PRs --item a --not-mine
+t "checklist other card w/ --not-mine" '(( status == 0 )) && called "https://api.trello.com/1/cards/C2/checklists"'
+
 echo
 echo "$pass passed, $fail failed"
 (( fail == 0 ))

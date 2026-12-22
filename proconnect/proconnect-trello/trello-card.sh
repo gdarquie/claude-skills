@@ -4,7 +4,9 @@
 #   trello-card.sh check
 #   trello-card.sh create --title T [--desc D] [--list "To Do"] [--label Fédération | --no-label] [--no-assign] [--dry-run]
 #   trello-card.sh update --card URL|ID [--list L] [--title T] [--desc D] [--add-label L] [--remove-label L] [--not-mine] [--dry-run]
-#     (update refuses cards the user isn't a member of, unless --not-mine)
+#   trello-card.sh checklist --card URL|ID --name N --item TEXT [--item '[x] TEXT'...] [--not-mine] [--dry-run]
+#     (update/checklist refuse cards the user isn't a member of, unless --not-mine;
+#      checklist refuses a name already on the card; '[x] ' prefix = checked item)
 #
 # Credentials: env TRELLO_KEY + TRELLO_TOKEN, else file ~/.config/trello/credentials
 # (lines TRELLO_KEY=... and TRELLO_TOKEN=..., chmod 600). Sent in an Authorization
@@ -48,6 +50,17 @@ pick() {
   [[ -n $res ]] || die "no $kind matching '$query'. Available: $(jq -r 'map(.name) | join(" | ")' <<<"$json")"
   (( $(wc -l <<<"$res") == 1 )) || die "several ${kind}s match '$query': $(cut -f2 <<<"$res" | paste -sd'|')"
   echo "$res"
+}
+
+# load_card SHORTLINK NOT_MINE: sets $c (card JSON) and $mine; dies if not on board or not user's
+load_card() {
+  local board_id me_id
+  c=$(api GET "/cards/$1?fields=name,desc,idBoard,idList,idMembers,shortUrl&list=true&labels=true") || die "card $1 not found"
+  board_id=$(api GET "/boards/$BOARD?fields=id" | jq -r .id)
+  [[ $(jq -r .idBoard <<<"$c") == "$board_id" ]] || die "card not on ProConnect board"
+  me_id=$(api GET "/members/me?fields=id" | jq -r .id)
+  mine=$(jq -r --arg m "$me_id" '.idMembers | index($m) != null' <<<"$c")
+  [[ $mine == true ]] || (( $2 )) || die "user isn't a member of this card (use --not-mine after explicit OK)"
 }
 
 cmd_check() {
@@ -122,13 +135,8 @@ cmd_update() {
   [[ -n $list$title$add$rm ]] || (( desc_set )) || die "nothing to change"
   load_creds || die "no credentials (env TRELLO_KEY/TRELLO_TOKEN or $CREDS)"
 
-  local c board_id me_id mine lists labels l="" la="" lr=""
-  c=$(api GET "/cards/$card?fields=name,desc,idBoard,idList,idMembers,shortUrl&list=true&labels=true") || die "card $card not found"
-  board_id=$(api GET "/boards/$BOARD?fields=id" | jq -r .id)
-  [[ $(jq -r .idBoard <<<"$c") == "$board_id" ]] || die "card not on ProConnect board"
-  me_id=$(api GET "/members/me?fields=id" | jq -r .id)
-  mine=$(jq -r --arg m "$me_id" '.idMembers | index($m) != null' <<<"$c")
-  [[ $mine == true ]] || (( not_mine )) || die "user isn't a member of this card (use --not-mine after explicit OK)"
+  local c mine lists labels l="" la="" lr=""
+  load_card "$card" "$not_mine"
 
   if [[ -n $list ]]; then
     lists=$(api GET "/boards/$BOARD/lists?filter=open&fields=name")
@@ -160,9 +168,52 @@ cmd_update() {
   echo "Updated: $(jq -r .shortUrl <<<"$c")"
 }
 
+cmd_checklist() {
+  local card="" name="" items=() not_mine=0 dry=0
+  while (($#)); do
+    case $1 in
+      --card) card=$2; shift 2 ;;
+      --name) name=$2; shift 2 ;;
+      --item) items+=("$2"); shift 2 ;;
+      --not-mine) not_mine=1; shift ;;
+      --dry-run) dry=1; shift ;;
+      *) die "unknown arg: $1" ;;
+    esac
+  done
+  card=${card##*/c/}; card=${card%%/*}
+  [[ -n $card ]] || die "--card required"
+  [[ -n $name ]] || die "--name required"
+  (( ${#items[@]} )) || die "at least one --item required"
+  load_creds || die "no credentials (env TRELLO_KEY/TRELLO_TOKEN or $CREDS)"
+
+  local c mine id existing item text checked
+  load_card "$card" "$not_mine"
+  id=$(jq -r .id <<<"$c")
+  existing=$(api GET "/cards/$id/checklists?fields=name&checkItems=none")
+  jq -e --arg n "$name" 'any(.[]; .name == $n)' <<<"$existing" >/dev/null && die "checklist '$name' already on this card"
+
+  echo "Card:      $(jq -r '.shortUrl + "  " + .name' <<<"$c")"
+  echo "Mine:      $mine"
+  echo "Checklist: $name"
+  for item in "${items[@]}"; do
+    [[ $item == '[x] '* ]] && echo "  [x] ${item#\[x\] }" || echo "  [ ] $item"
+  done
+  if (( dry )); then echo "(dry run, nothing changed)"; return; fi
+
+  local cl
+  cl=$(api POST "/cards/$id/checklists" --data-urlencode "name=$name" | jq -r .id)
+  for item in "${items[@]}"; do
+    text=$item checked=false
+    [[ $item == '[x] '* ]] && { text=${item#\[x\] }; checked=true; }
+    api POST "/checklists/$cl/checkItems" --data-urlencode "name=$text" --data-urlencode "checked=$checked" --data-urlencode "pos=bottom" >/dev/null
+  done
+  echo "Updated: $(jq -r .shortUrl <<<"$c")"
+}
+
 case ${1:-} in
   check) shift; cmd_check "$@" ;;
   create) shift; cmd_create "$@" ;;
   update) shift; cmd_update "$@" ;;
-  *) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  checklist) shift; cmd_checklist "$@" ;;
+  *) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

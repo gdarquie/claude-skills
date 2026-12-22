@@ -29,6 +29,10 @@ case "$method $path" in
   "GET /cards/OTHER?"*) card OTHER C2 BOARD X ;;
   "GET /cards/FOREIGN?"*) card FOREIGN C3 ELSE ME ;;
   "POST /cards") echo '{"shortUrl":"https://trello.com/c/NEW"}' ;;
+  "GET /cards/C1/checklists"*) echo '[{"id":"K0","name":"Existing"}]' ;;
+  "GET /cards/"*"/checklists"*) echo '[]' ;;
+  "POST /cards/"*"/checklists") echo '{"id":"K1"}' ;;
+  "POST /checklists/K1/checkItems") echo '{}' ;;
   "PUT /cards/"* | "POST /cards/"*"/idLabels" | "DELETE /cards/"*) echo '{}' ;;
   *) echo "fake-curl: no fixture for $method $path" >&2; exit 22 ;;
 esac

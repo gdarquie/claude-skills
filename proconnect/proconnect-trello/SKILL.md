@@ -37,7 +37,7 @@ Example:
 > ⚠️ Pas de ticket Trello pour ce travail. Proposition (label Fédération, liste Doing) :
 > **Augmenter le timeout de l'admin** : L'admin renvoie des erreurs 504 sur les exports longs.
 
-## Write (create / update)
+## Write (create / update / checklist)
 
 Script next to this file, acts as user (their key + token, set up by them). Never read/print creds, never ask for them in chat.
 
@@ -46,13 +46,15 @@ S="$(readlink -f ~/.claude/skills/proconnect-trello)/trello-card.sh"
 "$S" check                 # creds OK?
 "$S" create --title '…' --desc '…' --list Doing --label Fédération --dry-run
 "$S" update --card <url|id> [--list 'Code Review'] [--title …] [--desc …] [--add-label …] [--remove-label …] --dry-run
+"$S" checklist --card <url|id> --name PR --item 'proconnect-gouv/x#12' --item '[x] proconnect-gouv/x#10' --dry-run
 ```
 
-1. Always dry run first, show user the result → ask "Je crée la carte ?" / "Je déplace la carte ?".
+1. Always dry run first, show user the result → ask "Je crée la carte ?" / "Je déplace la carte ?" / "J'ajoute la checklist ?".
 2. Clear yes for that action → same cmd w/o `--dry-run`, give link. 1 OK = 1 action.
-3. `create` assigns user (`--no-assign` to skip). `update` only on user's cards (member); other card → ask, then `--not-mine`.
+3. `create` assigns user (`--no-assign` to skip). `update` / `checklist` only on user's cards (member); other card → ask, then `--not-mine`.
 4. List/label: unique substring OK (`doing` → `🤓 Doing`); ambiguous → script lists matches.
-5. No creds → give setup below once, fall back to paste-ready draft.
+5. `checklist` adds a new one (`[x] ` = checked), refuses a name already on card: never edits/deletes existing ones.
+6. No creds → give setup below once, fall back to paste-ready draft.
 
 Setup (user does it, once): own workspace → Power-Up at https://trello.com/power-ups/admin → API key → generate token (read+write) → `~/.config/trello/credentials`, `chmod 600`:
 
